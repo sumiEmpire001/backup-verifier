@@ -5,9 +5,9 @@
 namespace backup_verifier {
 struct FileRecord { const char* path; std::uint64_t size; const char* sha256; };
 inline bool safe_relative_path(const char* p){
- if(!p||!*p||p[0]=='/'||p[0]=='\\\\')return false;
+ if(!p||!*p||p[0]=='/'||p[0]=='\\')return false;
  std::size_t segment=0;
- for(std::size_t i=0;p[i];++i){char c=p[i];if(c=='\\\\')return false;if(c==':')return false;
+ for(std::size_t i=0;p[i];++i){char c=p[i];if(c=='\\')return false;if(c==':')return false;
  if(c=='/'){if(segment==0)return false; if((segment==1&&p[i-1]=='.')||(segment==2&&p[i-1]=='.'&&p[i-2]=='.'))return false;segment=0;}
  else {if(static_cast<unsigned char>(c)<32)return false;++segment;}}
  if(segment==0||(segment==1&&p[std::strlen(p)-1]=='.')||(segment==2&&p[std::strlen(p)-1]=='.'&&p[std::strlen(p)-2]=='.'))return false;
