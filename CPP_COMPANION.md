@@ -1,0 +1,2 @@
+# C++ manifest guard
+This C++11 helper validates manifest path syntax, SHA-256 hex formatting and per-file size ceilings. It does NOT calculate hashes, read files, parse JSON, defend against symlink races, or replace Python's staging/atomic-restore logic. The caller must canonicalize filesystem paths and use no-follow/openat-style operations appropriate to its platform before touching files. Checksums are integrity hints, not authentication. Reject invalid records before filesystem access. Host tests do not verify filesystem safety on a device or OS.
